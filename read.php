@@ -1,5 +1,5 @@
 <?php
-include ("./config/config.php");
+include("./config/config.php");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -7,54 +7,42 @@ include ("./config/config.php");
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Read Queries</title>
+    <title>Read All Queries</title>
 </head>
 
 <body>
 
-    <table>
+    <h1>All Queries</h1>
+
+    <table border="1" cellspacing="0" cellpadding="5">
         <tr>
-            <th> Id </th>
-            <th> Name </th>
-            <th> massage </th>
-            <th> Action </th>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Message</th>
+            <th>Action</th>
         </tr>
-        <?php 
-          
-          $Select_query = "SELECT * FROM queries";
-          $execute = mysqli_query($connection, $Select_query);
-          while($display = mysqli_fetch_array($execute)){
+
+
+        <?php
+        $select_query = "SELECT * FROM queries";
+        $execute = mysqli_query($connection, $select_query);
+        while ($display = mysqli_fetch_array($execute)) {
         ?>
-         <tr>
-            <td> <?php echo $display ['query_id'] ?>  </td>
-            <td><?php echo $display['query_name']?></td>
-            <td><?php echo $display['query_message']?></td>
-            <td>
-                <a href="">Edit</a>
-                <a href="">Delete</a>
-            </td>
-         </tr>
-         <?php
-          }
-         ?>
-
-
-
-
-
-
-
-
+            <tr>
+                <td> <?php echo $display['query_id']; ?> </td>
+                <td><?php echo $display['query_name']; ?></td>
+                <td><?php echo $display['query_message']  ?></td>
+                <td>
+                    <a href="update.php?update=<?php echo $display['query_id'] ?>">Edit</a>
+                    <a href="">Delete</a>
+                </td>
+            </tr>
+        <?php
+        }
+        ?>
 
 
     </table>
-
-
-
-
-
-
-
 
 
 </body>
